@@ -29,6 +29,7 @@ await makeZip("source.zip", [
   "src",
   "tests",
   "scripts",
+  ".github",
   "package.json",
   "package-lock.json",
   "tsconfig.json",

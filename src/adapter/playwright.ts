@@ -522,15 +522,37 @@ export async function launchPlaywrightPort(options: {
     });
     await context.route("**/*", async (route) => {
       const url = new URL(route.request().url());
-      if ((url.protocol !== "http:" && url.protocol !== "https:") || url.origin !== allowed) {
+      if (
+        (url.protocol !== "http:" && url.protocol !== "https:")
+        || url.origin !== allowed
+        || url.username !== ""
+        || url.password !== ""
+      ) {
         await route.abort("blockedbyclient");
         return;
       }
       try {
-        const response = await route.fetch({ maxRedirects: 0 });
-        if (response.status() >= 300 && response.status() < 400) {
-          await route.abort("blockedbyclient");
-          return;
+        const method = route.request().method();
+        let currentUrl = url;
+        let response = await route.fetch({ maxRedirects: 0 });
+        for (let redirects = 0; response.status() >= 300 && response.status() < 400; redirects += 1) {
+          const location = response.headers().location;
+          if (redirects >= 5 || (method !== "GET" && method !== "HEAD") || location === undefined) {
+            await route.abort("blockedbyclient");
+            return;
+          }
+          const target = new URL(location, currentUrl);
+          if (
+            (target.protocol !== "http:" && target.protocol !== "https:")
+            || target.origin !== allowed
+            || target.username !== ""
+            || target.password !== ""
+          ) {
+            await route.abort("blockedbyclient");
+            return;
+          }
+          response = await context.request.fetch(target.toString(), { method, maxRedirects: 0 });
+          currentUrl = target;
         }
         await route.fulfill({ response });
       } catch {

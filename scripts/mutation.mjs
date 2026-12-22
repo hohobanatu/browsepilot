@@ -33,7 +33,7 @@ const mutants = [
   { name: "approval-single-use", file: "src/approval.ts", search: "stored.used = true;\n    return sameBinding", replace: "stored.used = false;\n    return sameBinding", tests: ["tests/approval.test.js"] },
   { name: "approval-pruning", file: "src/approval.ts", search: "if (approval.used || now >= approval.expiresAt) this.approvals.delete(id);", replace: "if (false) this.approvals.delete(id);", tests: ["tests/approval.test.js"] },
   { name: "dom-element-identity", file: "src/adapter/playwright.ts", search: "const identical = await previous.element.evaluate((oldElement, newElement) => oldElement === newElement, currentElement);", replace: "const identical = await previous.element.evaluate(() => true, currentElement);", tests: ["tests/browser.test.js"] },
-  { name: "redirect-fail-closed", file: "src/adapter/playwright.ts", search: "if (response.status() >= 300 && response.status() < 400)", replace: "if (false)", tests: ["tests/browser.test.js"] },
+  { name: "redirect-origin-allowlist", file: "src/adapter/playwright.ts", search: "target.origin !== allowed", replace: "false", tests: ["tests/browser.test.js"] },
 ];
 
 const workspace = await mkdtemp(join(tmpdir(), "browserpilot-mutations-"));

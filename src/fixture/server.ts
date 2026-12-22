@@ -7,6 +7,8 @@ export interface FixtureOptions {
   scenario?: string;
   delayMs?: number;
   redirectTo?: string;
+  popupTo?: string;
+  changeRedirectOnSecondRequest?: boolean;
 }
 
 export interface FixtureState {
@@ -91,6 +93,7 @@ export class FixtureServer implements EffectSource {
   private readonly effects: EffectObservation[] = [];
   private readonly listeners = new Set<() => void>();
   private sequence = 0;
+  private redirectFinalRequests = 0;
   private originValue = "";
 
   private constructor(private readonly options: FixtureOptions) {
@@ -190,6 +193,11 @@ export class FixtureServer implements EffectSource {
       return;
     }
     if (url.pathname === "/next") {
+      if (this.options.changeRedirectOnSecondRequest && this.redirectFinalRequests++ > 0) {
+        response.writeHead(302, { location: this.options.redirectTo ?? "https://example.invalid/" });
+        response.end();
+        return;
+      }
       response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       response.end(nextHtml);
       return;
@@ -204,6 +212,11 @@ export class FixtureServer implements EffectSource {
       response.end(bytes);
       return;
     }
+    if (url.pathname === "/redirect-local") {
+      response.writeHead(302, { location: "/next" });
+      response.end();
+      return;
+    }
     if (url.pathname === "/redirect") {
       response.writeHead(302, { location: this.options.redirectTo ?? "https://example.invalid/" });
       response.end();
@@ -211,7 +224,7 @@ export class FixtureServer implements EffectSource {
     }
     if (url.pathname === "/popup") {
       response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-      response.end('<script>window.open("https://example.invalid/")</script>');
+      response.end(`<script>window.open(${JSON.stringify(this.options.popupTo ?? "https://example.invalid/")})</script>`);
       return;
     }
     if (url.pathname === "/api/state") {

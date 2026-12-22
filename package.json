@@ -57,6 +57,7 @@
     "test": "npm run build && node --test --test-reporter=spec tests/*.test.js",
     "test:pure": "npm run build && node --test --test-reporter=spec tests/core.test.js tests/contract-cli.test.js tests/snapshot.test.js tests/approval.test.js tests/pilot.test.js",
     "test:integration": "npm run build && node --test --test-reporter=spec tests/browser.test.js",
+    "test:browser:strict": "npm run build && node scripts/browser-strict.mjs",
     "demo": "npm run build && node scripts/demo.mjs",
     "replay": "npm run build && node scripts/replay.mjs",
     "benchmark": "npm run build && node scripts/benchmark.mjs",
