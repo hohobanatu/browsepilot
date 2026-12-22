@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+*.log
+.evidence-tmp/
+test-results/
+playwright-report/

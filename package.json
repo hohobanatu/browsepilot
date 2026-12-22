@@ -1,0 +1,73 @@
+{
+  "name": "browserpilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic browser-action verification with an offline Playwright adapter",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./ports": {
+      "types": "./dist/ports.d.ts",
+      "import": "./dist/ports.js"
+    },
+    "./adapter/playwright": {
+      "types": "./dist/adapter/playwright.d.ts",
+      "import": "./dist/adapter/playwright.js"
+    },
+    "./adapter/replay": {
+      "types": "./dist/adapter/replay.d.ts",
+      "import": "./dist/adapter/replay.js"
+    },
+    "./pilot": {
+      "types": "./dist/pilot.d.ts",
+      "import": "./dist/pilot.js"
+    },
+    "./approval": {
+      "types": "./dist/approval.d.ts",
+      "import": "./dist/approval.js"
+    },
+    "./snapshot": {
+      "types": "./dist/snapshot.d.ts",
+      "import": "./dist/snapshot.js"
+    },
+    "./fixture": {
+      "types": "./dist/fixture/server.d.ts",
+      "import": "./dist/fixture/server.js"
+    }
+  },
+  "bin": {
+    "browserpilot": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test --test-reporter=spec tests/*.test.js",
+    "test:pure": "npm run build && node --test --test-reporter=spec tests/core.test.js tests/contract-cli.test.js tests/snapshot.test.js tests/approval.test.js tests/pilot.test.js",
+    "test:integration": "npm run build && node --test --test-reporter=spec tests/browser.test.js",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "replay": "npm run build && node scripts/replay.mjs",
+    "benchmark": "npm run build && node scripts/benchmark.mjs",
+    "mutate": "npm run build && node scripts/mutation.mjs",
+    "evidence": "npm run build && node scripts/evidence.mjs",
+    "archive": "node scripts/archive.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "playwright": "^1.55.0",
+    "typescript": "^5.9.2"
+  }
+}

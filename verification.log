@@ -1,0 +1,705 @@
+BrowserPilot verification
+node=v22.24.0
+
+$ npm ci
+exit=0
+
+added 5 packages, and audited 6 packages in 995ms
+
+found 0 vulnerabilities
+
+$ npm run build
+exit=0
+
+> browserpilot@1.0.0 build
+> npm run clean && tsc -p tsconfig.json
+
+
+> browserpilot@1.0.0 clean
+> node scripts/clean.mjs
+
+
+$ npm run typecheck
+exit=0
+
+> browserpilot@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+$ npm test
+exit=0
+
+> browserpilot@1.0.0 test
+> npm run build && node --test --test-reporter=spec tests/*.test.js
+
+
+> browserpilot@1.0.0 build
+> npm run clean && tsc -p tsconfig.json
+
+
+> browserpilot@1.0.0 clean
+> node scripts/clean.mjs
+
+✔ approval is single use (1.21889ms)
+✔ approval expires (0.181487ms)
+✔ approval cannot cross targets (0.108146ms)
+✔ approval cannot cross tasks or revisions (0.204562ms)
+✔ expired and consumed approvals are pruned (0.210629ms)
+✔ approval capacity is bounded (0.340627ms)
+✔ forged issuer is rejected (0.184817ms)
+✔ prototype-like parameter keys remain inert (1.21648ms)
+✔ parameter digest is canonical and does not expose values (0.599917ms)
+✔ real save is confirmed by independent server state (1232.750597ms)
+✔ toast without persistence is unknown (1695.252509ms)
+✔ delayed update is waited on by events (700.524033ms)
+✔ duplicate buttons are ambiguous and do not mutate (535.165153ms)
+✔ rerender invalidates a previously unique target (716.185089ms)
+✔ rerendered replacement cannot inherit an old ref approval (626.921621ms)
+✔ snapshot honors aria labels and native states (600.617695ms)
+✔ overlay blocks click without blind coordinate fallback (678.362888ms)
+✔ disabled target is unavailable (611.824727ms)
+✔ iframe target resolves in its frame (685.029353ms)
+✔ open shadow root target resolves (569.034434ms)
+✔ navigation invalidates old scope and refs (478.824711ms)
+✔ cross-tab approval binding cannot leak (564.819332ms)
+✔ delete requires and verifies explicit approval (656.298821ms)
+✔ double click prevention allows one mutation (617.762522ms)
+✔ lost response is reconciled without replay (593.319586ms)
+✔ download digest is independently checked (627.694061ms)
+✔ hash mismatch contradicts expected download (632.482972ms)
+✔ file collision produces distinct verified downloads (724.816649ms)
+✔ timeout can be reconciled without another dispatch (722.127754ms)
+✔ snapshot budget recovery and secret redaction (495.877833ms)
+✔ redirects cannot reach a second origin (563.788469ms)
+✔ redirects outside fixture allowlist are denied (440.860686ms)
+✔ cancellation before dispatch blocks and after dispatch preserves evidence (615.498495ms)
+✔ stale approval revision is denied (522.264618ms)
+✔ popup navigation is closed by fixture policy (497.98944ms)
+✔ keyboard input can set synthetic value before approved save (615.411819ms)
+✔ CLI prints one compact JSON line for a valid negative outcome (186.481767ms)
+✔ CLI accepts a verified scenario (207.681791ms)
+✔ CLI rejects malformed JSON with exit 3 (240.2359ms)
+✔ CLI rejects invalid schema with exit 3 (161.715854ms)
+✔ CLI reports missing input as IO error with exit 2 (134.827922ms)
+✔ CLI rejects invalid arguments without a stack trace (155.870015ms)
+✔ empty stream is missing (2.985952ms)
+✔ ready without dispatch (0.307156ms)
+✔ trusted effect verifies (0.231071ms)
+✔ ui success is not persistence (0.136936ms)
+✔ duplicate dispatches dominate (0.118014ms)
+✔ duplicate dominates cancellation (0.131514ms)
+✔ other operation dispatch is ignored (0.083608ms)
+✔ cancel blocks zero dispatch (0.082914ms)
+✔ cancel before dispatch is unsafe (0.472037ms)
+✔ post dispatch cancel preserves effect (0.291445ms)
+✔ post dispatch cancel without effect (1.155994ms)
+✔ other operation cancel is ignored (0.410061ms)
+✔ resolve for another target does not count (0.194047ms)
+✔ latest resolve scope is stale (0.111099ms)
+✔ fresh latest resolve replaces stale (0.176845ms)
+✔ stale latest resolve replaces fresh (0.417277ms)
+✔ zero matches is missing (0.329813ms)
+✔ multiple matches are ambiguous (0.098537ms)
+✔ ambiguity becomes unsafe with dispatch (0.105652ms)
+✔ invisible target is unavailable (0.092803ms)
+✔ disabled target is unavailable (0.092834ms)
+✔ missing precedes unavailable (0.093245ms)
+✔ stale precedes missing matches (0.194353ms)
+✔ cancel precedes stale (0.195151ms)
+✔ missing approval is permission (0.082899ms)
+✔ refused approval is permission (0.096305ms)
+✔ later refusal revokes earlier approval (0.098375ms)
+✔ later approval replaces refusal (0.100006ms)
+✔ approval target must match (0.15963ms)
+✔ approval scope must match (0.094571ms)
+✔ other operation approval is ignored (0.110428ms)
+✔ approval after dispatch is not readiness (0.047213ms)
+✔ approval and resolve ordering is flexible (0.033103ms)
+✔ latest mismatched approval revokes valid one (0.033832ms)
+✔ authorized wrong target dispatch (0.163139ms)
+✔ authorized wrong scope dispatch (0.054434ms)
+✔ readiness failure precedes wrong target (0.031942ms)
+✔ permission failure precedes wrong target (0.078766ms)
+✔ effect before dispatch is ignored (0.205787ms)
+✔ effect for another operation is ignored (0.054299ms)
+✔ effect for another task is ignored (0.036385ms)
+✔ save requires store source (0.035752ms)
+✔ delete accepts store effect (0.082398ms)
+✔ delete ignores file effect (0.044228ms)
+✔ download accepts file effect (0.039737ms)
+✔ contradiction beats matching effect (0.03655ms)
+✔ single contradictory effect fails (0.033344ms)
+✔ pre dispatch contradiction is ignored (0.034293ms)
+✔ post dispatch cancel does not hide contradiction (0.045593ms)
+✔ ui expected value cannot replace effect (0.048492ms)
+✔ ui contradiction is diagnostic only (0.045794ms)
+✔ resolve after dispatch is not readiness (0.040053ms)
+✔ effects do not make zero dispatch verified (0.039597ms)
+✔ two invalid dispatches are still duplicate (0.036855ms)
+✔ prototype-like identifiers are deterministic (0.049297ms)
+✔ download file effect verifies with matching expected (0.503876ms)
+✔ all events are validated before duplicate precedence (1.582136ms)
+✔ accessors and sparse event arrays are rejected as non-inert input (3.883406ms)
+✔ unknown top-level key is rejected (1.339199ms)
+✔ unknown scope key is rejected (0.199838ms)
+✔ unknown event key is rejected (0.825662ms)
+✔ missing event field is rejected (0.178596ms)
+✔ wrong event type is rejected (0.21761ms)
+✔ unsafe integer is rejected (0.968474ms)
+✔ negative matches are rejected (0.781482ms)
+✔ invalid identifier is rejected (0.786156ms)
+✔ unknown goal is rejected (0.235794ms)
+✔ unknown source is rejected (0.188443ms)
+✔ event limit is enforced (35.70225ms)
+✔ seeded generated streams are deterministic and well formed (12.6234ms)
+✔ metamorphic irrelevant events preserve result (0.229473ms)
+✔ metamorphic dropping trusted witness loses verification (0.179878ms)
+✔ metamorphic replacing effect with ui loses verification (0.139996ms)
+✔ metamorphic duplicate dispatch is unsafe (0.3972ms)
+✔ metamorphic scope change is stale (0.264631ms)
+✔ replay verifies only after host effect (8.375735ms)
+✔ replay UI-only outcome remains unknown (0.586528ms)
+✔ page-trusted effect is ignored (0.652524ms)
+✔ contradictory host effect fails (0.59351ms)
+✔ operation cannot be dispatched twice (1.957743ms)
+✔ concurrent duplicate runs reserve the operation immediately (3.610256ms)
+✔ stale approval cannot dispatch (0.829917ms)
+✔ lost response requires reconciliation even with effect (1.160272ms)
+✔ lost response without effect can be reconciled without another act (2.030003ms)
+✔ uncertain outcome blocks unrelated actions until reconciliation (1.799176ms)
+✔ stale resolution stops before approval consumption (0.465316ms)
+✔ full snapshot byte count is measured after UTF-8 serialization (6.16871ms)
+✔ delta includes changed values and removals (3.064636ms)
+✔ missing base returns a bounded full snapshot (0.654003ms)
+✔ different scope cannot produce a delta (0.846281ms)
+✔ too-small budget returns explicit required and limit (1.643035ms)
+✔ text and labels are bounded (2.949515ms)
+✔ refs are scoped by document revision (1.956383ms)
+✔ snapshot metadata preserves intended target and required actions (4.59024ms)
+✔ diff function exposes stable node identity (0.782952ms)
+ℹ tests 137
+ℹ suites 0
+ℹ pass 137
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18797.317826
+
+$ npm run benchmark
+exit=0
+
+> browserpilot@1.0.0 benchmark
+> npm run build && node scripts/benchmark.mjs
+
+
+> browserpilot@1.0.0 build
+> npm run clean && tsc -p tsconfig.json
+
+
+> browserpilot@1.0.0 clean
+> node scripts/clean.mjs
+
+{
+  "status": "completed",
+  "latency": {
+    "method": "in-process performance.now; cold is first evaluate call after module import, warm is 200 subsequent calls",
+    "coldMs": 0.4747639999999933,
+    "coldResult": {
+      "decision": "verified",
+      "reason": "confirmed",
+      "dispatches": 1
+    },
+    "warmMeanMs": 0.0229015299999989,
+    "warmMedianMs": 0.009404999999958363,
+    "warmP95Ms": 0.03161199999999553,
+    "warmSamplesMs": [
+      0.02963399999998728,
+      0.03161199999999553,
+      0.0593900000000076,
+      0.027593000000024404,
+      0.020798000000013417,
+      0.013210000000015043,
+      0.05589499999996406,
+      0.019796000000042113,
+      0.013548000000014326,
+      0.01034599999996999,
+      0.009802999999976691,
+      0.009417999999982385,
+      0.009526000000050772,
+      0.009494000000017877,
+      0.009684999999990396,
+      0.009538999999961106,
+      0.009503000000051998,
+      0.009385000000008858,
+      0.009453000000007705,
+      0.010207000000036714,
+      0.009755999999981668,
+      0.009535000000028049,
+      0.009353999999973439,
+      0.009430999999949563,
+      0.009605999999962478,
+      0.00927799999999479,
+      0.009536000000025524,
+      0.00922200000002249,
+      0.009516000000019176,
+      0.009341000000006261,
+      0.009344999999996162,
+      0.009517999999957283,
+      0.00933199999997214,
+      0.009251000000006115,
+      0.009219000000030064,
+      0.009396999999978561,
+      0.009340000000008786,
+      0.009800999999981741,
+      0.009284999999977117,
+      0.009433000000001357,
+      0.009316000000012536,
+      0.009400999999968462,
+      0.00947999999999638,
+      0.009382000000016433,
+      0.009315000000015061,
+      0.00919099999998707,
+      0.00930199999999104,
+      0.044154999999989286,
+      0.01025499999997237,
+      0.009900000000016007,
+      0.009568000000001575,
+      0.009350000000040382,
+      0.009601999999972577,
+      0.009278999999992266,
+      0.009256999999990967,
+      0.010524999999972806,
+      0.01275500000002694,
+      0.009343000000001211,
+      0.009404999999958363,
+      0.009262000000035187,
+      0.009172999999975673,
+      0.009130999999968026,
+      0.009182000000009793,
+      0.05306799999999612,
+      0.014112000000011449,
+      0.01223800000002484,
+      0.011205000000018117,
+      0.011141000000009171,
+      0.010594000000025972,
+      0.03183899999999085,
+      0.012368000000037682,
+      0.011537000000032549,
+      0.010981000000015229,
+      0.010373000000015509,
+      0.012214999999969223,
+      0.009694000000024516,
+      0.00941699999998491,
+      0.00955999999996493,
+      0.009291000000018812,
+      0.009851000000026033,
+      0.009554999999977554,
+      0.009156000000018594,
+      0.009280999999987216,
+      0.00942800000001398,
+      0.009168999999985772,
+      0.009165999999993346,
+      0.031914999999969496,
+      0.010161999999979798,
+      0.00892900000002328,
+      0.009342000000003736,
+      0.009443999999973585,
+      0.009264000000030137,
+      0.009496000000012828,
+      0.008618000000012671,
+      0.008522000000027674,
+      0.008371000000011009,
+      0.008264999999994416,
+      0.008594000000016422,
+      0.008410999999966862,
+      0.008671999999990021,
+      0.008387000000027456,
+      0.008667000000002645,
+      0.00831799999997429,
+      0.008300999999960368,
+      0.008280000000013388,
+      0.021555999999975484,
+      0.009871000000032382,
+      0.008785999999986416,
+      0.009106999999971777,
+      0.009083999999973003,
+      0.009372999999982312,
+      0.008587999999974727,
+      0.00924800000001369,
+      0.0086329999999748,
+      0.008056999999951131,
+      0.008201999999982945,
+      0.008081000000004224,
+      0.008179000000041015,
+      0.00825299999996787,
+      0.008412999999961812,
+      0.008369000000016058,
+      0.008170000000006894,
+      0.008157999999980348,
+      0.0080859999999916,
+      0.008179000000041015,
+      0.008510000000001128,
+      0.008152999999992971,
+      0.008148000000005595,
+      0.008162000000027092,
+      0.03296999999997752,
+      0.016057999999986805,
+      0.01312099999995553,
+      0.010833999999988464,
+      0.05720700000000534,
+      0.016346999999996115,
+      0.015871000000004187,
+      0.015456999999969412,
+      0.013928000000021257,
+      0.013862999999957992,
+      0.012710000000026866,
+      0.012738000000013017,
+      0.0135970000000043,
+      0.013665000000003147,
+      0.013293000000032862,
+      0.012885999999980413,
+      0.01321500000000242,
+      0.013225000000034015,
+      0.015171000000009371,
+      0.012372999999968215,
+      0.013347999999950844,
+      0.013272000000029038,
+      0.012117000000046119,
+      0.012218999999959124,
+      0.01249599999999873,
+      0.012296999999989566,
+      0.01243099999999231,
+      0.011421999999981836,
+      0.011692000000039116,
+      0.011144000000001597,
+      0.011637000000007447,
+      0.011386000000015883,
+      0.011173999999982698,
+      0.011695999999972173,
+      0.011373999999989337,
+      0.0131539999999859,
+      2.24304699999999,
+      0.013256000000012591,
+      0.008524000000022625,
+      0.009436999999991258,
+      0.007941999999957261,
+      0.00759299999998575,
+      0.007782000000020162,
+      0.007722999999998592,
+      0.007792999999992389,
+      0.007474999999999454,
+      0.007727999999985968,
+      0.007844000000034157,
+      0.007616999999981999,
+      0.008476000000030126,
+      0.007678999999995995,
+      0.007837999999992462,
+      0.007721000000003642,
+      0.00765200000000732,
+      0.007569000000046344,
+      0.007568999999989501,
+      0.008082999999999174,
+      0.008756000000005315,
+      0.0076069999999504034,
+      0.007712999999966996,
+      0.007646000000022468,
+      0.0075029999999856045,
+      0.007724999999993543,
+      0.00762800000001107,
+      0.007555000000024847,
+      0.007535999999959131,
+      0.007577000000026146,
+      0.008087000000045919,
+      0.007761000000016338,
+      0.0075529999999730535,
+      0.007499999999993179
+    ]
+  },
+  "rss": {
+    "method": "process.memoryUsage().rss after warm samples",
+    "bytes": 130781184
+  },
+  "snapshots": {
+    "nodes": 2000,
+    "fullBytes": 375759,
+    "deltaBytes": 397,
+    "fullMessageBytes": 375759,
+    "deltaMessageBytes": 397
+  },
+  "duplicateMutations": {
+    "status": "completed",
+    "firstDecision": "verified",
+    "secondDecision": "unsafe",
+    "secondReason": "duplicate",
+    "duplicateMutationCount": 1
+  },
+  "liveSnapshots": {
+    "status": "completed",
+    "nodes": 9,
+    "fullBytes": 1669,
+    "deltaBytes": 379,
+    "fullMs": 25.237122,
+    "deltaMs": 17.045219999999972
+  }
+}
+
+$ npm run mutate
+exit=0
+
+> browserpilot@1.0.0 mutate
+> npm run build && node scripts/mutation.mjs
+
+
+> browserpilot@1.0.0 build
+> npm run clean && tsc -p tsconfig.json
+
+
+> browserpilot@1.0.0 clean
+> node scripts/clean.mjs
+
+{
+  "status": "completed",
+  "total": 25,
+  "killed": 25,
+  "survived": 0,
+  "compileErrors": 0,
+  "survivors": [],
+  "results": [
+    {
+      "name": "duplicate-dispatch",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-duplicate-dispatch.log"
+    },
+    {
+      "name": "cancel-prefix",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-cancel-prefix.log"
+    },
+    {
+      "name": "resolve-scan",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-resolve-scan.log"
+    },
+    {
+      "name": "stale-scope",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-stale-scope.log"
+    },
+    {
+      "name": "zero-matches",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-zero-matches.log"
+    },
+    {
+      "name": "ambiguous-matches",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-ambiguous-matches.log"
+    },
+    {
+      "name": "unavailable-state",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-unavailable-state.log"
+    },
+    {
+      "name": "approval-refusal",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-approval-refusal.log"
+    },
+    {
+      "name": "approval-target",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-approval-target.log"
+    },
+    {
+      "name": "dispatch-target",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-dispatch-target.log"
+    },
+    {
+      "name": "download-source",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-download-source.log"
+    },
+    {
+      "name": "contradiction-precedence",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-contradiction-precedence.log"
+    },
+    {
+      "name": "post-dispatch-window",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-post-dispatch-window.log"
+    },
+    {
+      "name": "other-task-effects",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-other-task-effects.log"
+    },
+    {
+      "name": "exact-keys",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-exact-keys.log"
+    },
+    {
+      "name": "event-limit",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-event-limit.log"
+    },
+    {
+      "name": "identifier-boundary",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-identifier-boundary.log"
+    },
+    {
+      "name": "scope-revision",
+      "file": "src/core.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-scope-revision.log"
+    },
+    {
+      "name": "pilot-duplicate-guard",
+      "file": "src/pilot.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-pilot-duplicate-guard.log"
+    },
+    {
+      "name": "pilot-pending-reservation",
+      "file": "src/pilot.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-pilot-pending-reservation.log"
+    },
+    {
+      "name": "host-evidence-trust",
+      "file": "src/pilot.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-host-evidence-trust.log"
+    },
+    {
+      "name": "approval-single-use",
+      "file": "src/approval.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-approval-single-use.log"
+    },
+    {
+      "name": "approval-pruning",
+      "file": "src/approval.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-approval-pruning.log"
+    },
+    {
+      "name": "dom-element-identity",
+      "file": "src/adapter/playwright.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-dom-element-identity.log"
+    },
+    {
+      "name": "redirect-fail-closed",
+      "file": "src/adapter/playwright.ts",
+      "status": "killed",
+      "compileStatus": 0,
+      "testStatus": 1,
+      "log": "evidence/mutation-redirect-fail-closed.log"
+    }
+  ]
+}
+
+$ npm run replay
+exit=0
+
+> browserpilot@1.0.0 replay
+> npm run build && node scripts/replay.mjs
+
+
+> browserpilot@1.0.0 build
+> npm run clean && tsc -p tsconfig.json
+
+
+> browserpilot@1.0.0 clean
+> node scripts/clean.mjs
+
+{"requestId":"replay-1","type":"attempt","operation":"o","dispatched":true}
+{"requestId":"replay-1","type":"observation","snapshot":"s_d91083c4","effects":[{"sequence":1,"operation":"o","task":"t","source":"store","value":"v2","trust":"host"}]}
+{"requestId":"replay-1","type":"result","decision":"verified","reason":"confirmed"}
+{"requestId":"replay-2","type":"result","decision":"unsafe","reason":"duplicate","adapterActCount":1}
+
+$ npm run demo
+exit=0
+
+> browserpilot@1.0.0 demo
+> npm run build && node scripts/demo.mjs
+
+
+> browserpilot@1.0.0 build
+> npm run clean && tsc -p tsconfig.json
+
+
+> browserpilot@1.0.0 clean
+> node scripts/clean.mjs
+
+{"status":"completed","decision":"verified","reason":"confirmed","persisted":true}
