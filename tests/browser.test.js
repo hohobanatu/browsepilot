@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import nodeTest from "node:test";
+import { chromium } from "playwright";
 import { ApprovalService, digestParameters } from "../dist/approval.js";
 import { launchPlaywrightPort } from "../dist/adapter/playwright.js";
 import { FixtureServer } from "../dist/fixture/server.js";
@@ -19,25 +20,30 @@ const targets = new Map([
 ]);
 
 let browserProbe;
+function missingBrowserEnvironment(error) {
+  const message = error instanceof Error ? error.message : String(error);
+  if (/Executable doesn't exist|browserType\.launch: Executable doesn't exist/.test(message)) {
+    return "Playwright Chromium is not installed; run `npx playwright install chromium`.";
+  }
+  if (/error while loading shared libraries|libglib-2\.0\.so|libnss3\.so/.test(message)) {
+    return "Playwright Chromium system libraries are missing; run `npx playwright install-deps chromium`.";
+  }
+  return null;
+}
+
 function probeBrowser() {
   if (browserProbe === undefined) {
     browserProbe = (async () => {
-      let fixture;
-      let launched;
+      let browser;
       try {
-        fixture = await FixtureServer.start();
-        launched = await launchPlaywrightPort({
-          origin: fixture.origin,
-          scope: baseScope,
-          approvals: new ApprovalService(),
-          effectSource: fixture,
-        });
+        browser = await chromium.launch({ headless: true, chromiumSandbox: true });
         return null;
       } catch (error) {
-        return error instanceof Error ? error.message : "browser unavailable";
+        const reason = missingBrowserEnvironment(error);
+        if (reason !== null) return reason;
+        throw error;
       } finally {
-        if (launched !== undefined) await launched.close();
-        if (fixture !== undefined) await fixture.close();
+        if (browser !== undefined) await browser.close().catch(() => undefined);
       }
     })();
   }
@@ -48,6 +54,9 @@ function browserTest(name, options, fn) {
   nodeTest(name, { ...options, timeout: 30_000 }, async (context) => {
     const unavailable = await probeBrowser();
     if (unavailable !== null) {
+      if (process.env.BROWSERPILOT_STRICT_BROWSER === "1") {
+        throw new Error(`Browser environment unavailable: ${unavailable}`);
+      }
       context.diagnostic(`UNRUN: ${unavailable}`);
       context.skip(`UNRUN: ${unavailable}`);
       return;
@@ -293,13 +302,12 @@ browserTest("delete requires and verifies explicit approval", { timeout: 30_000 
   });
 });
 
-browserTest("double click prevention allows one mutation", { timeout: 30_000 }, async () => {
+browserTest("concurrent retry prevention allows one mutation", { timeout: 30_000 }, async () => {
   await withHarness("plain", {}, async (harness) => {
     const { pilot, request } = call(harness);
-    assert.equal((await pilot.run(request)).decision, "verified");
-    const second = await pilot.run(request);
-    assert.equal(second.decision, "unsafe");
-    assert.equal(second.reason, "duplicate");
+    const [first, second] = await Promise.all([pilot.run(request), pilot.run(request)]);
+    assert.deepEqual([first.decision, second.decision].sort(), ["unsafe", "verified"]);
+    assert.equal([first, second].find((result) => result.decision === "unsafe")?.reason, "duplicate");
     const observed = await harness.fixture.observe({ operation: "save-op", task: "t", source: "store", since: 0 });
     assert.equal(observed.effects.length, 1);
   });
@@ -349,6 +357,10 @@ browserTest("file collision produces distinct verified downloads", { timeout: 30
     assert.equal((await second.pilot.run(second.request)).decision, "verified");
     const names = await readdir(harness.launched.downloadDirectory);
     assert.equal(names.length, 2);
+    for (const name of names) {
+      const bytes = await readFile(join(harness.launched.downloadDirectory, name));
+      assert.equal(createHash("sha256").update(bytes).digest("hex"), harness.fixture.expectedDownloadDigest());
+    }
     assert.equal(harness.fixture.state().files.length, 2);
   });
 });
@@ -381,7 +393,7 @@ browserTest("snapshot budget recovery and secret redaction", { timeout: 30_000 }
   });
 });
 
-browserTest("redirects cannot reach a second origin", { timeout: 30_000 }, async () => {
+browserTest("same-origin redirects work and external redirects cannot reach a second origin", { timeout: 30_000 }, async () => {
   const hits = [];
   const other = createServer((request, response) => {
     hits.push(request.url);
@@ -390,9 +402,13 @@ browserTest("redirects cannot reach a second origin", { timeout: 30_000 }, async
   await new Promise((resolve) => other.listen(0, "127.0.0.1", resolve));
   const otherOrigin = `http://127.0.0.1:${other.address().port}`;
   try {
-    await withHarness("plain", { redirectTo: otherOrigin }, async (harness) => {
+    await withHarness("plain", { redirectTo: otherOrigin, changeRedirectOnSecondRequest: true }, async (harness) => {
+      const response = await harness.launched.page.goto(harness.fixture.url("/redirect-local"));
+      assert.equal(response?.status(), 200);
+      assert.equal(new URL(harness.launched.page.url()).origin, harness.fixture.origin);
+      assert.equal(await harness.launched.page.locator("h1").innerText(), "Next document");
+      assert.deepEqual(hits, []);
       await assert.rejects(harness.launched.page.goto(harness.fixture.url("/redirect")));
-      await new Promise((resolve) => setTimeout(resolve, 150));
       assert.deepEqual(hits, []);
     });
   } finally {
@@ -431,16 +447,28 @@ browserTest("stale approval revision is denied", { timeout: 30_000 }, async () =
 });
 
 browserTest("popup navigation is closed by fixture policy", { timeout: 30_000 }, async () => {
-  await withHarness("plain", {}, async (harness) => {
-    const popupEvent = harness.launched.context.waitForEvent("page", { timeout: 2_000 }).catch(() => null);
-    await harness.launched.page.goto(harness.fixture.url("/popup"));
-    const popup = await popupEvent;
-    if (popup !== null && !popup.isClosed()) {
-      await popup.waitForEvent("close", { timeout: 2_000 }).catch(() => undefined);
-    }
-    assert.equal(popup === null || popup.isClosed(), true);
-    assert.equal(harness.launched.context.pages().length, 1);
+  const hits = [];
+  const other = createServer((request, response) => {
+    hits.push(request.url);
+    response.end("external");
   });
+  await new Promise((resolve) => other.listen(0, "127.0.0.1", resolve));
+  const otherOrigin = `http://127.0.0.1:${other.address().port}`;
+  try {
+    await withHarness("plain", { popupTo: otherOrigin }, async (harness) => {
+      const popupEvent = harness.launched.context.waitForEvent("page", { timeout: 2_000 }).catch(() => null);
+      await harness.launched.page.goto(harness.fixture.url("/popup"));
+      const popup = await popupEvent;
+      if (popup !== null && !popup.isClosed()) {
+        await popup.waitForEvent("close", { timeout: 2_000 }).catch(() => undefined);
+      }
+      assert.equal(popup === null || popup.isClosed(), true);
+      assert.equal(harness.launched.context.pages().length, 1);
+      assert.deepEqual(hits, []);
+    });
+  } finally {
+    await new Promise((resolve) => other.close(resolve));
+  }
 });
 
 browserTest("keyboard input can set synthetic value before approved save", { timeout: 30_000 }, async () => {

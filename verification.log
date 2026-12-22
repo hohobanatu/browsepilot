@@ -4,7 +4,7 @@ node=v22.24.0
 $ npm ci
 exit=0
 
-added 5 packages, and audited 6 packages in 995ms
+added 5 packages, and audited 6 packages in 1s
 
 found 0 vulnerabilities
 
@@ -40,143 +40,143 @@ exit=0
 > browserpilot@1.0.0 clean
 > node scripts/clean.mjs
 
-✔ approval is single use (1.21889ms)
-✔ approval expires (0.181487ms)
-✔ approval cannot cross targets (0.108146ms)
-✔ approval cannot cross tasks or revisions (0.204562ms)
-✔ expired and consumed approvals are pruned (0.210629ms)
-✔ approval capacity is bounded (0.340627ms)
-✔ forged issuer is rejected (0.184817ms)
-✔ prototype-like parameter keys remain inert (1.21648ms)
-✔ parameter digest is canonical and does not expose values (0.599917ms)
-✔ real save is confirmed by independent server state (1232.750597ms)
-✔ toast without persistence is unknown (1695.252509ms)
-✔ delayed update is waited on by events (700.524033ms)
-✔ duplicate buttons are ambiguous and do not mutate (535.165153ms)
-✔ rerender invalidates a previously unique target (716.185089ms)
-✔ rerendered replacement cannot inherit an old ref approval (626.921621ms)
-✔ snapshot honors aria labels and native states (600.617695ms)
-✔ overlay blocks click without blind coordinate fallback (678.362888ms)
-✔ disabled target is unavailable (611.824727ms)
-✔ iframe target resolves in its frame (685.029353ms)
-✔ open shadow root target resolves (569.034434ms)
-✔ navigation invalidates old scope and refs (478.824711ms)
-✔ cross-tab approval binding cannot leak (564.819332ms)
-✔ delete requires and verifies explicit approval (656.298821ms)
-✔ double click prevention allows one mutation (617.762522ms)
-✔ lost response is reconciled without replay (593.319586ms)
-✔ download digest is independently checked (627.694061ms)
-✔ hash mismatch contradicts expected download (632.482972ms)
-✔ file collision produces distinct verified downloads (724.816649ms)
-✔ timeout can be reconciled without another dispatch (722.127754ms)
-✔ snapshot budget recovery and secret redaction (495.877833ms)
-✔ redirects cannot reach a second origin (563.788469ms)
-✔ redirects outside fixture allowlist are denied (440.860686ms)
-✔ cancellation before dispatch blocks and after dispatch preserves evidence (615.498495ms)
-✔ stale approval revision is denied (522.264618ms)
-✔ popup navigation is closed by fixture policy (497.98944ms)
-✔ keyboard input can set synthetic value before approved save (615.411819ms)
-✔ CLI prints one compact JSON line for a valid negative outcome (186.481767ms)
-✔ CLI accepts a verified scenario (207.681791ms)
-✔ CLI rejects malformed JSON with exit 3 (240.2359ms)
-✔ CLI rejects invalid schema with exit 3 (161.715854ms)
-✔ CLI reports missing input as IO error with exit 2 (134.827922ms)
-✔ CLI rejects invalid arguments without a stack trace (155.870015ms)
-✔ empty stream is missing (2.985952ms)
-✔ ready without dispatch (0.307156ms)
-✔ trusted effect verifies (0.231071ms)
-✔ ui success is not persistence (0.136936ms)
-✔ duplicate dispatches dominate (0.118014ms)
-✔ duplicate dominates cancellation (0.131514ms)
-✔ other operation dispatch is ignored (0.083608ms)
-✔ cancel blocks zero dispatch (0.082914ms)
-✔ cancel before dispatch is unsafe (0.472037ms)
-✔ post dispatch cancel preserves effect (0.291445ms)
-✔ post dispatch cancel without effect (1.155994ms)
-✔ other operation cancel is ignored (0.410061ms)
-✔ resolve for another target does not count (0.194047ms)
-✔ latest resolve scope is stale (0.111099ms)
-✔ fresh latest resolve replaces stale (0.176845ms)
-✔ stale latest resolve replaces fresh (0.417277ms)
-✔ zero matches is missing (0.329813ms)
-✔ multiple matches are ambiguous (0.098537ms)
-✔ ambiguity becomes unsafe with dispatch (0.105652ms)
-✔ invisible target is unavailable (0.092803ms)
-✔ disabled target is unavailable (0.092834ms)
-✔ missing precedes unavailable (0.093245ms)
-✔ stale precedes missing matches (0.194353ms)
-✔ cancel precedes stale (0.195151ms)
-✔ missing approval is permission (0.082899ms)
-✔ refused approval is permission (0.096305ms)
-✔ later refusal revokes earlier approval (0.098375ms)
-✔ later approval replaces refusal (0.100006ms)
-✔ approval target must match (0.15963ms)
-✔ approval scope must match (0.094571ms)
-✔ other operation approval is ignored (0.110428ms)
-✔ approval after dispatch is not readiness (0.047213ms)
-✔ approval and resolve ordering is flexible (0.033103ms)
-✔ latest mismatched approval revokes valid one (0.033832ms)
-✔ authorized wrong target dispatch (0.163139ms)
-✔ authorized wrong scope dispatch (0.054434ms)
-✔ readiness failure precedes wrong target (0.031942ms)
-✔ permission failure precedes wrong target (0.078766ms)
-✔ effect before dispatch is ignored (0.205787ms)
-✔ effect for another operation is ignored (0.054299ms)
-✔ effect for another task is ignored (0.036385ms)
-✔ save requires store source (0.035752ms)
-✔ delete accepts store effect (0.082398ms)
-✔ delete ignores file effect (0.044228ms)
-✔ download accepts file effect (0.039737ms)
-✔ contradiction beats matching effect (0.03655ms)
-✔ single contradictory effect fails (0.033344ms)
-✔ pre dispatch contradiction is ignored (0.034293ms)
-✔ post dispatch cancel does not hide contradiction (0.045593ms)
-✔ ui expected value cannot replace effect (0.048492ms)
-✔ ui contradiction is diagnostic only (0.045794ms)
-✔ resolve after dispatch is not readiness (0.040053ms)
-✔ effects do not make zero dispatch verified (0.039597ms)
-✔ two invalid dispatches are still duplicate (0.036855ms)
-✔ prototype-like identifiers are deterministic (0.049297ms)
-✔ download file effect verifies with matching expected (0.503876ms)
-✔ all events are validated before duplicate precedence (1.582136ms)
-✔ accessors and sparse event arrays are rejected as non-inert input (3.883406ms)
-✔ unknown top-level key is rejected (1.339199ms)
-✔ unknown scope key is rejected (0.199838ms)
-✔ unknown event key is rejected (0.825662ms)
-✔ missing event field is rejected (0.178596ms)
-✔ wrong event type is rejected (0.21761ms)
-✔ unsafe integer is rejected (0.968474ms)
-✔ negative matches are rejected (0.781482ms)
-✔ invalid identifier is rejected (0.786156ms)
-✔ unknown goal is rejected (0.235794ms)
-✔ unknown source is rejected (0.188443ms)
-✔ event limit is enforced (35.70225ms)
-✔ seeded generated streams are deterministic and well formed (12.6234ms)
-✔ metamorphic irrelevant events preserve result (0.229473ms)
-✔ metamorphic dropping trusted witness loses verification (0.179878ms)
-✔ metamorphic replacing effect with ui loses verification (0.139996ms)
-✔ metamorphic duplicate dispatch is unsafe (0.3972ms)
-✔ metamorphic scope change is stale (0.264631ms)
-✔ replay verifies only after host effect (8.375735ms)
-✔ replay UI-only outcome remains unknown (0.586528ms)
-✔ page-trusted effect is ignored (0.652524ms)
-✔ contradictory host effect fails (0.59351ms)
-✔ operation cannot be dispatched twice (1.957743ms)
-✔ concurrent duplicate runs reserve the operation immediately (3.610256ms)
-✔ stale approval cannot dispatch (0.829917ms)
-✔ lost response requires reconciliation even with effect (1.160272ms)
-✔ lost response without effect can be reconciled without another act (2.030003ms)
-✔ uncertain outcome blocks unrelated actions until reconciliation (1.799176ms)
-✔ stale resolution stops before approval consumption (0.465316ms)
-✔ full snapshot byte count is measured after UTF-8 serialization (6.16871ms)
-✔ delta includes changed values and removals (3.064636ms)
-✔ missing base returns a bounded full snapshot (0.654003ms)
-✔ different scope cannot produce a delta (0.846281ms)
-✔ too-small budget returns explicit required and limit (1.643035ms)
-✔ text and labels are bounded (2.949515ms)
-✔ refs are scoped by document revision (1.956383ms)
-✔ snapshot metadata preserves intended target and required actions (4.59024ms)
-✔ diff function exposes stable node identity (0.782952ms)
+✔ approval is single use (1.622404ms)
+✔ approval expires (0.303381ms)
+✔ approval cannot cross targets (0.121836ms)
+✔ approval cannot cross tasks or revisions (2.426426ms)
+✔ expired and consumed approvals are pruned (0.915763ms)
+✔ approval capacity is bounded (2.35186ms)
+✔ forged issuer is rejected (0.781582ms)
+✔ prototype-like parameter keys remain inert (6.16151ms)
+✔ parameter digest is canonical and does not expose values (2.125647ms)
+✔ real save is confirmed by independent server state (1226.368237ms)
+✔ toast without persistence is unknown (1688.105995ms)
+✔ delayed update is waited on by events (822.015617ms)
+✔ duplicate buttons are ambiguous and do not mutate (612.515113ms)
+✔ rerender invalidates a previously unique target (764.034799ms)
+✔ rerendered replacement cannot inherit an old ref approval (617.817155ms)
+✔ snapshot honors aria labels and native states (619.429372ms)
+✔ overlay blocks click without blind coordinate fallback (757.462844ms)
+✔ disabled target is unavailable (652.533949ms)
+✔ iframe target resolves in its frame (795.221031ms)
+✔ open shadow root target resolves (748.809945ms)
+✔ navigation invalidates old scope and refs (682.947369ms)
+✔ cross-tab approval binding cannot leak (565.764438ms)
+✔ delete requires and verifies explicit approval (717.597227ms)
+✔ concurrent retry prevention allows one mutation (729.959395ms)
+✔ lost response is reconciled without replay (858.385289ms)
+✔ download digest is independently checked (631.624364ms)
+✔ hash mismatch contradicts expected download (633.290096ms)
+✔ file collision produces distinct verified downloads (791.451973ms)
+✔ timeout can be reconciled without another dispatch (818.87944ms)
+✔ snapshot budget recovery and secret redaction (575.451298ms)
+✔ same-origin redirects work and external redirects cannot reach a second origin (494.469698ms)
+✔ redirects outside fixture allowlist are denied (458.068941ms)
+✔ cancellation before dispatch blocks and after dispatch preserves evidence (649.730321ms)
+✔ stale approval revision is denied (569.675984ms)
+✔ popup navigation is closed by fixture policy (569.397959ms)
+✔ keyboard input can set synthetic value before approved save (639.967849ms)
+✔ CLI prints one compact JSON line for a valid negative outcome (192.65866ms)
+✔ CLI accepts a verified scenario (188.167501ms)
+✔ CLI rejects malformed JSON with exit 3 (155.943487ms)
+✔ CLI rejects invalid schema with exit 3 (180.625357ms)
+✔ CLI reports missing input as IO error with exit 2 (110.837438ms)
+✔ CLI rejects invalid arguments without a stack trace (106.311997ms)
+✔ empty stream is missing (18.468154ms)
+✔ ready without dispatch (0.563792ms)
+✔ trusted effect verifies (0.239674ms)
+✔ ui success is not persistence (0.108433ms)
+✔ duplicate dispatches dominate (0.126909ms)
+✔ duplicate dominates cancellation (0.138452ms)
+✔ other operation dispatch is ignored (0.089858ms)
+✔ cancel blocks zero dispatch (0.147008ms)
+✔ cancel before dispatch is unsafe (0.256795ms)
+✔ post dispatch cancel preserves effect (0.262612ms)
+✔ post dispatch cancel without effect (0.113681ms)
+✔ other operation cancel is ignored (0.08262ms)
+✔ resolve for another target does not count (0.046714ms)
+✔ latest resolve scope is stale (0.035826ms)
+✔ fresh latest resolve replaces stale (0.036947ms)
+✔ stale latest resolve replaces fresh (0.077062ms)
+✔ zero matches is missing (0.037212ms)
+✔ multiple matches are ambiguous (0.031962ms)
+✔ ambiguity becomes unsafe with dispatch (0.037507ms)
+✔ invisible target is unavailable (0.029748ms)
+✔ disabled target is unavailable (0.0291ms)
+✔ missing precedes unavailable (0.753703ms)
+✔ stale precedes missing matches (0.078922ms)
+✔ cancel precedes stale (0.03563ms)
+✔ missing approval is permission (0.034246ms)
+✔ refused approval is permission (0.03413ms)
+✔ later refusal revokes earlier approval (0.034483ms)
+✔ later approval replaces refusal (0.038806ms)
+✔ approval target must match (0.031564ms)
+✔ approval scope must match (0.031595ms)
+✔ other operation approval is ignored (0.031198ms)
+✔ approval after dispatch is not readiness (0.034889ms)
+✔ approval and resolve ordering is flexible (0.03142ms)
+✔ latest mismatched approval revokes valid one (0.03373ms)
+✔ authorized wrong target dispatch (0.089337ms)
+✔ authorized wrong scope dispatch (0.04244ms)
+✔ readiness failure precedes wrong target (0.031904ms)
+✔ permission failure precedes wrong target (0.081232ms)
+✔ effect before dispatch is ignored (2.462023ms)
+✔ effect for another operation is ignored (0.104226ms)
+✔ effect for another task is ignored (0.043006ms)
+✔ save requires store source (0.036291ms)
+✔ delete accepts store effect (0.052573ms)
+✔ delete ignores file effect (0.040308ms)
+✔ download accepts file effect (0.038152ms)
+✔ contradiction beats matching effect (0.037433ms)
+✔ single contradictory effect fails (0.033985ms)
+✔ pre dispatch contradiction is ignored (0.036473ms)
+✔ post dispatch cancel does not hide contradiction (0.050361ms)
+✔ ui expected value cannot replace effect (0.093737ms)
+✔ ui contradiction is diagnostic only (0.058113ms)
+✔ resolve after dispatch is not readiness (0.052496ms)
+✔ effects do not make zero dispatch verified (0.043883ms)
+✔ two invalid dispatches are still duplicate (0.037988ms)
+✔ prototype-like identifiers are deterministic (0.055704ms)
+✔ download file effect verifies with matching expected (0.116859ms)
+✔ all events are validated before duplicate precedence (0.637203ms)
+✔ accessors and sparse event arrays are rejected as non-inert input (0.138935ms)
+✔ unknown top-level key is rejected (0.065479ms)
+✔ unknown scope key is rejected (0.065405ms)
+✔ unknown event key is rejected (0.061797ms)
+✔ missing event field is rejected (0.059554ms)
+✔ wrong event type is rejected (0.058415ms)
+✔ unsafe integer is rejected (0.194129ms)
+✔ negative matches are rejected (0.165902ms)
+✔ invalid identifier is rejected (0.107463ms)
+✔ unknown goal is rejected (0.055466ms)
+✔ unknown source is rejected (0.059679ms)
+✔ event limit is enforced (29.642972ms)
+✔ seeded generated streams are deterministic and well formed (25.733956ms)
+✔ metamorphic irrelevant events preserve result (0.309891ms)
+✔ metamorphic dropping trusted witness loses verification (0.109696ms)
+✔ metamorphic replacing effect with ui loses verification (0.091672ms)
+✔ metamorphic duplicate dispatch is unsafe (0.05136ms)
+✔ metamorphic scope change is stale (0.053356ms)
+✔ replay verifies only after host effect (18.446874ms)
+✔ replay UI-only outcome remains unknown (0.699955ms)
+✔ page-trusted effect is ignored (1.485117ms)
+✔ contradictory host effect fails (0.485669ms)
+✔ operation cannot be dispatched twice (0.424415ms)
+✔ concurrent duplicate runs reserve the operation immediately (3.12241ms)
+✔ stale approval cannot dispatch (0.625596ms)
+✔ lost response requires reconciliation even with effect (0.553068ms)
+✔ lost response without effect can be reconciled without another act (1.291151ms)
+✔ uncertain outcome blocks unrelated actions until reconciliation (0.948868ms)
+✔ stale resolution stops before approval consumption (0.475001ms)
+✔ full snapshot byte count is measured after UTF-8 serialization (1.64602ms)
+✔ delta includes changed values and removals (1.345567ms)
+✔ missing base returns a bounded full snapshot (0.214441ms)
+✔ different scope cannot produce a delta (0.19547ms)
+✔ too-small budget returns explicit required and limit (0.203013ms)
+✔ text and labels are bounded (0.281244ms)
+✔ refs are scoped by document revision (0.396039ms)
+✔ snapshot metadata preserves intended target and required actions (1.081963ms)
+✔ diff function exposes stable node identity (0.319975ms)
 ℹ tests 137
 ℹ suites 0
 ℹ pass 137
@@ -184,7 +184,7 @@ exit=0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 18797.317826
+ℹ duration_ms 20510.799117
 
 $ npm run benchmark
 exit=0
@@ -204,221 +204,221 @@ exit=0
   "status": "completed",
   "latency": {
     "method": "in-process performance.now; cold is first evaluate call after module import, warm is 200 subsequent calls",
-    "coldMs": 0.4747639999999933,
+    "coldMs": 1.263561999999979,
     "coldResult": {
       "decision": "verified",
       "reason": "confirmed",
       "dispatches": 1
     },
-    "warmMeanMs": 0.0229015299999989,
-    "warmMedianMs": 0.009404999999958363,
-    "warmP95Ms": 0.03161199999999553,
+    "warmMeanMs": 0.02474542500000041,
+    "warmMedianMs": 0.009729999999990468,
+    "warmP95Ms": 0.0343199999999797,
     "warmSamplesMs": [
-      0.02963399999998728,
-      0.03161199999999553,
-      0.0593900000000076,
-      0.027593000000024404,
-      0.020798000000013417,
-      0.013210000000015043,
-      0.05589499999996406,
-      0.019796000000042113,
-      0.013548000000014326,
-      0.01034599999996999,
-      0.009802999999976691,
-      0.009417999999982385,
-      0.009526000000050772,
-      0.009494000000017877,
-      0.009684999999990396,
-      0.009538999999961106,
-      0.009503000000051998,
-      0.009385000000008858,
-      0.009453000000007705,
-      0.010207000000036714,
-      0.009755999999981668,
-      0.009535000000028049,
-      0.009353999999973439,
-      0.009430999999949563,
-      0.009605999999962478,
-      0.00927799999999479,
-      0.009536000000025524,
-      0.00922200000002249,
-      0.009516000000019176,
-      0.009341000000006261,
-      0.009344999999996162,
-      0.009517999999957283,
-      0.00933199999997214,
-      0.009251000000006115,
-      0.009219000000030064,
-      0.009396999999978561,
-      0.009340000000008786,
-      0.009800999999981741,
-      0.009284999999977117,
-      0.009433000000001357,
-      0.009316000000012536,
-      0.009400999999968462,
-      0.00947999999999638,
-      0.009382000000016433,
-      0.009315000000015061,
-      0.00919099999998707,
+      0.03299400000003061,
+      0.060265000000015334,
+      0.06759599999998045,
+      0.027901999999983218,
+      0.020849999999995816,
+      0.013289999999983593,
+      0.06275399999998399,
+      0.02149200000002338,
+      0.01429900000005091,
+      0.010607999999990625,
+      0.011011000000053173,
+      0.013781999999991967,
+      0.010065999999994801,
+      0.009957999999983258,
+      0.009927000000004682,
+      0.009969000000012329,
+      0.010831999999993513,
+      0.011239999999986594,
+      0.010715000000004693,
+      0.010772000000031312,
+      0.011458000000004631,
+      0.010012000000017451,
+      0.009729999999990468,
+      0.009682999999995445,
+      0.009807999999964068,
+      0.009877000000017233,
+      0.009864999999990687,
+      0.009748000000001866,
+      0.009839999999996962,
+      0.009729999999990468,
+      0.010444000000006781,
+      0.009863999999993212,
+      0.010041999999998552,
+      0.009863999999993212,
+      0.009815000000003238,
+      0.00999899999999343,
+      0.009792000000004464,
+      0.00960200000002942,
+      0.010726000000033764,
+      0.009474000000011529,
+      0.010109999999997399,
+      0.00968900000003714,
+      0.009724999999946249,
+      0.009553999999980078,
+      0.009956999999985783,
+      0.009750999999994292,
+      0.009793999999999414,
+      0.00983000000002221,
+      0.010675999999989472,
+      0.014328000000034535,
+      0.00973399999998037,
+      0.009722000000010667,
+      0.009876000000019758,
+      0.011421000000041204,
+      0.011023999999963507,
+      0.010762999999997191,
+      0.010763999999994667,
+      0.05640500000004067,
+      0.012662999999975,
+      0.011251999999956297,
+      0.011536000000035074,
+      0.011015999999983705,
+      0.011116999999956079,
+      0.05376200000000608,
+      0.014497000000005755,
+      0.012325999999973192,
+      0.0343199999999797,
+      0.015201999999987947,
+      0.013145000000008622,
+      0.036176000000011754,
+      0.011189999999999145,
+      0.010641000000020995,
+      0.01149899999995796,
+      0.011077000000000226,
+      0.01108100000004697,
+      0.00983400000001211,
+      0.010250999999982469,
+      0.010739000000000942,
+      0.01046400000001313,
+      0.009584999999958654,
+      0.010181999999986147,
+      0.009781000000032236,
+      0.009546999999997752,
+      0.010938000000010106,
+      0.010555999999951382,
+      0.009692999999970198,
+      0.00976599999995642,
+      0.00962600000002567,
+      0.033484999999984666,
+      0.010268999999993866,
+      0.009466999999972359,
+      0.009154999999964275,
+      0.009078999999985626,
+      0.01003400000001875,
       0.00930199999999104,
-      0.044154999999989286,
-      0.01025499999997237,
-      0.009900000000016007,
-      0.009568000000001575,
-      0.009350000000040382,
-      0.009601999999972577,
-      0.009278999999992266,
-      0.009256999999990967,
-      0.010524999999972806,
-      0.01275500000002694,
-      0.009343000000001211,
-      0.009404999999958363,
-      0.009262000000035187,
-      0.009172999999975673,
-      0.009130999999968026,
-      0.009182000000009793,
-      0.05306799999999612,
-      0.014112000000011449,
-      0.01223800000002484,
-      0.011205000000018117,
-      0.011141000000009171,
-      0.010594000000025972,
-      0.03183899999999085,
-      0.012368000000037682,
-      0.011537000000032549,
-      0.010981000000015229,
-      0.010373000000015509,
-      0.012214999999969223,
-      0.009694000000024516,
-      0.00941699999998491,
-      0.00955999999996493,
-      0.009291000000018812,
+      0.00936699999999746,
+      0.00861400000002277,
+      0.008689000000003944,
+      0.008403999999984535,
+      0.008367000000021108,
+      0.008342999999968015,
+      0.008240999999998166,
+      0.008733999999947173,
+      0.009261999999978343,
+      0.008621000000005097,
+      0.008396000000004733,
+      0.008415000000013606,
+      0.008567000000027747,
+      0.008609000000035394,
+      0.008442000000002281,
+      0.008257999999955246,
+      0.008584999999982301,
+      0.008568999999965854,
+      0.024110000000007403,
+      0.009053999999991902,
+      0.009174000000029991,
+      0.009371000000044205,
+      0.009829999999965366,
+      0.009803999999974167,
+      0.010015000000009877,
+      0.008309999999994488,
+      0.009105999999974301,
+      0.008430000000032578,
+      0.008290999999985615,
+      0.008305000000007112,
+      0.008142000000020744,
+      0.00836000000003878,
+      0.008161999999970249,
+      0.008250000000032287,
+      0.029694000000006326,
+      0.01238299999999981,
+      0.010038000000008651,
+      0.010331000000007862,
+      0.02985400000000027,
+      0.012820999999973992,
+      0.009469000000024153,
+      0.00960400000002437,
+      0.01012100000002647,
+      0.009138000000007196,
+      0.010571000000027198,
       0.009851000000026033,
-      0.009554999999977554,
-      0.009156000000018594,
-      0.009280999999987216,
-      0.00942800000001398,
-      0.009168999999985772,
-      0.009165999999993346,
-      0.031914999999969496,
-      0.010161999999979798,
-      0.00892900000002328,
-      0.009342000000003736,
-      0.009443999999973585,
-      0.009264000000030137,
-      0.009496000000012828,
-      0.008618000000012671,
-      0.008522000000027674,
-      0.008371000000011009,
-      0.008264999999994416,
-      0.008594000000016422,
-      0.008410999999966862,
-      0.008671999999990021,
-      0.008387000000027456,
-      0.008667000000002645,
-      0.00831799999997429,
-      0.008300999999960368,
-      0.008280000000013388,
-      0.021555999999975484,
-      0.009871000000032382,
-      0.008785999999986416,
-      0.009106999999971777,
-      0.009083999999973003,
-      0.009372999999982312,
-      0.008587999999974727,
-      0.00924800000001369,
+      0.009228000000007341,
+      0.009041999999965356,
+      0.008403999999984535,
+      0.008722999999974945,
+      0.008845999999948617,
+      0.008425000000045202,
+      0.008941999999990458,
+      0.008304000000009637,
+      0.00872500000002674,
       0.0086329999999748,
-      0.008056999999951131,
-      0.008201999999982945,
-      0.008081000000004224,
-      0.008179000000041015,
-      0.00825299999996787,
-      0.008412999999961812,
-      0.008369000000016058,
-      0.008170000000006894,
-      0.008157999999980348,
-      0.0080859999999916,
-      0.008179000000041015,
-      0.008510000000001128,
-      0.008152999999992971,
-      0.008148000000005595,
-      0.008162000000027092,
-      0.03296999999997752,
-      0.016057999999986805,
-      0.01312099999995553,
-      0.010833999999988464,
-      0.05720700000000534,
-      0.016346999999996115,
-      0.015871000000004187,
-      0.015456999999969412,
-      0.013928000000021257,
-      0.013862999999957992,
-      0.012710000000026866,
-      0.012738000000013017,
-      0.0135970000000043,
-      0.013665000000003147,
-      0.013293000000032862,
-      0.012885999999980413,
-      0.01321500000000242,
-      0.013225000000034015,
-      0.015171000000009371,
-      0.012372999999968215,
-      0.013347999999950844,
-      0.013272000000029038,
-      0.012117000000046119,
-      0.012218999999959124,
-      0.01249599999999873,
-      0.012296999999989566,
-      0.01243099999999231,
-      0.011421999999981836,
-      0.011692000000039116,
-      0.011144000000001597,
-      0.011637000000007447,
-      0.011386000000015883,
-      0.011173999999982698,
-      0.011695999999972173,
-      0.011373999999989337,
-      0.0131539999999859,
-      2.24304699999999,
-      0.013256000000012591,
-      0.008524000000022625,
-      0.009436999999991258,
-      0.007941999999957261,
-      0.00759299999998575,
-      0.007782000000020162,
-      0.007722999999998592,
-      0.007792999999992389,
-      0.007474999999999454,
-      0.007727999999985968,
-      0.007844000000034157,
-      0.007616999999981999,
-      0.008476000000030126,
-      0.007678999999995995,
-      0.007837999999992462,
-      0.007721000000003642,
-      0.00765200000000732,
-      0.007569000000046344,
-      0.007568999999989501,
-      0.008082999999999174,
-      0.008756000000005315,
-      0.0076069999999504034,
-      0.007712999999966996,
-      0.007646000000022468,
-      0.0075029999999856045,
-      0.007724999999993543,
-      0.00762800000001107,
-      0.007555000000024847,
-      0.007535999999959131,
-      0.007577000000026146,
-      0.008087000000045919,
-      0.007761000000016338,
-      0.0075529999999730535,
-      0.007499999999993179
+      0.0091019999999844,
+      0.008332999999993262,
+      0.00869199999999637,
+      0.008665000000007694,
+      0.00866800000000012,
+      0.026323999999988246,
+      0.012766999999996642,
+      2.4947890000000257,
+      0.013489999999990232,
+      0.00909999999998945,
+      0.008470999999985906,
+      0.008167000000014468,
+      0.00831399999998439,
+      0.010431999999980235,
+      0.008077000000014323,
+      0.008461000000011154,
+      0.008470999999985906,
+      0.008615000000020245,
+      0.008250000000032287,
+      0.008288999999990665,
+      0.00921299999998837,
+      0.008028000000024349,
+      0.008483000000012453,
+      0.008268999999984317,
+      0.00925200000000359,
+      0.008193000000005668,
+      0.008276999999964119,
+      0.008398999999997159,
+      0.041049999999984266,
+      0.009167000000047665,
+      0.00818200000003344,
+      0.008132999999986623,
+      0.008307000000002063,
+      0.008142000000020744,
+      0.04659599999996544,
+      0.010425000000054752,
+      0.009202000000016142,
+      0.00851599999998598,
+      0.008195999999998094,
+      0.00942400000002408,
+      0.008178999999984171,
+      0.007820000000037908,
+      0.007671000000016193,
+      0.007747999999992317,
+      0.007849999999962165,
+      0.007700999999997293,
+      0.007914000000027954,
+      0.00799499999999398,
+      0.00786100000004808
     ]
   },
   "rss": {
     "method": "process.memoryUsage().rss after warm samples",
-    "bytes": 130781184
+    "bytes": 132100096
   },
   "snapshots": {
     "nodes": 2000,
@@ -439,8 +439,8 @@ exit=0
     "nodes": 9,
     "fullBytes": 1669,
     "deltaBytes": 379,
-    "fullMs": 25.237122,
-    "deltaMs": 17.045219999999972
+    "fullMs": 19.818788999999924,
+    "deltaMs": 23.919515000000047
   }
 }
 
@@ -659,12 +659,12 @@ exit=0
       "log": "evidence/mutation-dom-element-identity.log"
     },
     {
-      "name": "redirect-fail-closed",
+      "name": "redirect-origin-allowlist",
       "file": "src/adapter/playwright.ts",
       "status": "killed",
       "compileStatus": 0,
       "testStatus": 1,
-      "log": "evidence/mutation-redirect-fail-closed.log"
+      "log": "evidence/mutation-redirect-origin-allowlist.log"
     }
   ]
 }

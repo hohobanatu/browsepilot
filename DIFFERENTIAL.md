@@ -11,8 +11,8 @@ This document compares BrowserPilot's two execution modes; it does not use or fe
 | UI result | `ui` events are diagnostic only | Snapshot text, focus, status, and toasts remain diagnostic only |
 | Application effect | Subsequent matching `effect` events | Independent server-state observer or downloaded-file hash observer |
 | Uncertain outcome | `unknown/no_effect`; never replay | `reconciliationRequired` blocks further actions until independent reconciliation |
-| Negative controls | Duplicate, stale, ambiguous, denied, contradictory, and UI-only streams | Duplicate buttons, same-path rerenders, concurrent duplicates, overlays, disabled controls, stale scopes, toast-only saves, lost responses, hash mismatches, and two-origin redirect/popup denial |
-| Network boundary | Not applicable to inert synthetic events | Exact-origin routing, fail-closed redirects, blocked service workers, and closed routed WebSockets; general egress requires a proxy or firewall |
+| Negative controls | Duplicate, stale, ambiguous, denied, contradictory, and UI-only streams | Duplicate buttons, same-path rerenders, concurrent retries with one mutation, overlays, disabled controls, stale scopes, toast-only saves, lost responses, hash mismatches, allowed same-origin redirects, blocked two-origin redirects, and distinct-origin popup denial |
+| Network boundary | Not applicable to inert synthetic events | Exact-origin routing, at most five validated GET/HEAD redirect hops, external-hop denial before fetching, blocked service workers, and closed routed WebSockets/popups; general egress requires a proxy or firewall |
 
 ## Paired controls
 

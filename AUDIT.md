@@ -6,7 +6,7 @@ The project has a strong foundation: the frozen evaluator is deterministic and d
 
 The audit found and addressed four substantive gaps:
 
-1. **Network egress:** Playwright can follow redirect hops without calling the route handler again. A two-loopback-origin reproduction reached the second origin. The launcher now fetches with `maxRedirects: 0`, fails closed on every redirect, blocks service workers, and closes routed WebSockets. Chromium sandboxing remains enabled.
+1. **Network egress:** Playwright can follow redirect hops without calling the route handler again. A two-loopback-origin reproduction reached the second origin. The launcher now fetches each hop with `maxRedirects: 0`, validates at most five GET/HEAD hops against the exact fixture origin before fetching the next target, and blocks external or credential-bearing redirects. Allowed same-origin redirects are fulfilled directly without a second browser-followed redirect; the original navigation URL is retained. Service workers and routed WebSockets are blocked. Chromium sandboxing remains enabled.
 2. **Concurrent mutations:** simultaneous runs of one operation could pass the old duplicate check before either reached `act`. Pending reservation and serialized pilot execution now prevent that race.
 3. **Element identity:** path-based refs could be reused by a replacement element with the same label. Refs now retain Playwright element handles and verify actual DOM identity before action.
 4. **Lifecycle and snapshot quality:** approval tickets are pruned and capacity-bounded, launcher failures clean up resources, frame navigation invalidates refs, and snapshot serialization skips expensive non-interactive work while honoring `aria-labelledby` and additional states. Target resolution now delegates accessible-name computation to native Playwright role/name locators while retaining BrowserPilot’s scoped refs and identity checks.
@@ -17,7 +17,7 @@ Impact, effort, and risk are qualitative engineering judgments, not benchmark me
 
 | Priority | Enhancement | Impact | Effort | Risk | Decision |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Fail-closed redirects, service-worker blocking, and WebSocket policy | High security | Medium | High if done with a proxy; contained here | **Implemented** |
+| 1 | Validated same-origin redirects, external-hop denial, service-worker blocking, and WebSocket policy | High security | Medium | High if done with a proxy; contained here | **Implemented** |
 | 2 | Atomic pending reservation and serialized pilot execution | High reliability | Low | Medium | **Implemented** |
 | 3 | DOM-identity-bound opaque refs | High safety | Medium | High if based on page-supplied IDs | **Implemented with element handles** |
 | 4 | Frame and document navigation invalidation | Medium reliability | Low | Medium | **Implemented** |
@@ -47,11 +47,11 @@ Impact, effort, and risk are qualitative engineering judgments, not benchmark me
 ## Remaining limitations and technical debt
 
 - Target resolution uses native Playwright role/name locators. The compact snapshot’s display-name serialization remains a bounded compatibility subset, not a complete ARIA accessible-name algorithm; hosts needing richer snapshot semantics should provide a richer accessibility port.
-- The isolated launcher denies all HTTP redirects rather than following same-origin redirects. This is deliberate fail-closed behavior for the fixture. General untrusted browsing requires an egress proxy or firewall, not just Playwright routing.
+- The isolated launcher fetches only validated same-origin HTTP(S) redirect hops, with a five-hop GET/HEAD bound and exact-origin checks before each fetch. It fulfills the final response directly, retaining the original navigation URL; hosts needing final-URL or relative-URL semantics need an egress proxy. External redirects and popups are denied; general untrusted browsing still requires an egress proxy or firewall, not just Playwright routing.
 - Pilot execution is serialized in memory. It does not survive a process crash or coordinate multiple workers; see the deferred durable-ledger item.
 - Snapshot/resolve/action calls should remain serialized through `BrowserPilot`. Direct users of `PlaywrightBrowserPort` must preserve that ordering.
-- Browser tests can be UNRUN when optional Chromium dependencies are unavailable; pure tests and replay remain independent.
+- Non-strict browser tests can be UNRUN only for documented missing Chromium binaries or system libraries; sandbox and application-startup failures are visible. Strict CI requires 27 executed, zero skipped, and zero failed browser tests, with pure `bp@1` tests in a separate job.
 
 ## Verification after integration
 
-The regression suite now includes a two-origin redirect assertion with zero external requests, same-path element replacement, concurrent duplicate execution, native ARIA target resolution and state checks, approval pruning, and live snapshot benchmarks. See `results.json`, `verification.log`, `evidence/benchmark.json`, and `evidence/mutation-results.json` for the latest raw results.
+The regression suite now includes allowed same-origin redirects with independent content and origin checks, two-origin redirect and distinct-origin popup assertions with zero external requests, same-path element replacement, concurrent retry prevention with one mutation, native ARIA target resolution and state checks, approval pruning, and live snapshot benchmarks. `npm run test:browser:strict` enforces 27 executed, zero skipped, and zero failed browser tests; GitHub Actions keeps this gate separate from the pure `bp@1` suite. See `results.json`, `verification.log`, `evidence/benchmark.json`, and `evidence/mutation-results.json` for the latest raw results.
